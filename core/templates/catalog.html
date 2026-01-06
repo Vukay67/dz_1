@@ -1,0 +1,99 @@
+<html lang="ru"><head>
+    <meta charset="UTF-8">
+    <title>Каталог — Simple Shop</title>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <h1>Simple Shop</h1>
+    <p>Каталог товаров</p>
+
+    <a href="{% url 'main_page' %}">
+        Главная |
+    </a>
+
+    <a href="{% url 'catalog_page' %}">
+        Каталог |
+    </a>
+
+    <a href="{% url 'contacts_page' %}">
+        Контакты |
+    </a>
+
+        <a href="{% url 'help_page' %}">
+        Помощь |
+    </a>
+
+    <hr>
+
+    <!-- ОПИСАНИЕ КАТАЛОГА -->
+    <h2>Наш каталог</h2>
+    <p>
+        В этом разделе вы можете ознакомиться со всеми товарами,
+        доступными в нашем интернет-магазине.
+    </p>
+
+    <hr>
+
+    <!-- КАТЕГОРИЯ 1 -->
+    <h2>Электроника</h2>
+    <h3>
+        {% for p in electronics %}
+        <h2>{{ p.id }}. {{ p.title }}</h2>
+        <img src="{{ p.image }}">
+        <h2>{{ p.description }}</h2>
+        <h2>Цена: {{ p.price }} {{ p.currency }}</h2>
+        <hr>
+        {% endfor %}
+    </h3>
+
+    <!-- КАТЕГОРИЯ 2 -->
+    <h2>Для дома</h2>
+    <h3>
+        {% for p in home_products %}
+        <h2>{{ p.id }}. {{ p.title }}</h2>
+        <img src="{{ p.image }}">
+        <h2>{{ p.description }}</h2>
+        <h2>Цена: {{ p.price }} {{ p.currency }}</h2>
+        <hr>
+        {% endfor %}
+    </h3>
+
+    <!-- КАТЕГОРИЯ 3 -->
+    <h2>Аксессуары</h2>
+    <h3>
+        {% for p in accessories %}
+        <h2>{{ p.id }}. {{ p.title }}</h2>
+        <img src="{{ p.image }}">
+        <h2>{{ p.description }}</h2>
+        <h2>Цена: {{ p.price }} {{ p.currency }}</h2>
+        <hr>
+        {% endfor %}
+    </h3>
+
+    <!-- ФУТЕР -->
+    <h4>Simple Shop</h4>
+    <a href="{% url 'main_page' %}">
+        Главная |
+    </a>
+
+    <a href="{% url 'catalog_page' %}">
+        Каталог |
+    </a>
+
+    <a href="{% url 'contacts_page' %}">
+        Контакты |
+    </a>
+
+        <a href="{% url 'help_page' %}">
+        Помощь |
+    </a>
+
+    <p>
+        © 2026 Simple Shop. Все права защищены.
+    </p>
+
+
+
+
+</body></html>

@@ -1,0 +1,94 @@
+<html lang="ru"><head>
+    <meta charset="UTF-8">
+    <title>Контакты — Simple Shop</title>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <h1>Simple Shop</h1>
+    <p>Контактная информация</p>
+
+    <a href="{% url 'main_page' %}">
+        Главная |
+    </a>
+
+    <a href="{% url 'catalog_page' %}">
+        Каталог |
+    </a>
+
+    <a href="{% url 'contacts_page' %}">
+        Контакты |
+    </a>
+
+        <a href="{% url 'help_page' %}">
+        Помощь |
+    </a>
+
+    <hr>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <h2>Свяжитесь с нами</h2>
+    <p>
+        Если у вас есть вопросы, предложения или проблемы с заказом,
+        вы всегда можете связаться с нашей службой поддержки.
+    </p>
+
+    <hr>
+
+
+    <!-- КОНТАКТЫ -->
+    <h3>Наши контакты</h3>
+    {% for p in shop_info %}
+    <p>Телефон: {{ p.phone }}</p>
+    <p>Email: {{ p.email }}</p>
+    <p>Адрес: {{ p.address }}</p>
+    {% endfor %}
+
+    <hr>
+
+    <!-- ГРАФИК РАБОТЫ -->
+    <h3>График работы</h3>
+    {% for p in work_schedule %}
+    <p>Понедельник – Пятница: {{ p.monday_friday}}</p>
+    <p>Суббота: {{ p.saturday }} </p>
+    <p>Воскресенье: {{ p.sunday }}</p>
+    {% endfor %}
+
+    <hr>
+
+    <!-- КАРТА -->
+    <h3>Как нас найти</h3>
+    <p>
+        Наш офис расположен в центре города, рядом с остановками общественного транспорта.
+    </p>
+
+    <img src="https://placehold.co/600x300" alt="Карта">
+
+    <hr>
+
+    <!-- ФУТЕР -->
+    <h4>Simple Shop</h4>
+    <a href="{% url 'main_page' %}">
+        Главная |
+    </a>
+
+    <a href="{% url 'catalog_page' %}">
+        Каталог |
+    </a>
+
+    <a href="{% url 'contacts_page' %}">
+        Контакты |
+    </a>
+
+        <a href="{% url 'help_page' %}">
+        Помощь |
+    </a>
+
+    <p>
+        © 2026 Simple Shop. Все права защищены.
+    </p>
+
+
+
+
+</body></html>
